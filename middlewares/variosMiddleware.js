@@ -74,27 +74,10 @@ const controlUsuario = (request, response, next) => {
   next()
 }
 
-const errorHandler = (error, request, response, next) => {
-
-  logger.error('errorHandler', error.name)
-  if (error.name === 'CastError') {
-    return response.status(400).send({ error: 'malformatted id' })
-  } else if (error.name === 'ValidationError') {
-    return response.status(400).json({ error: error.message })
-  } else if (error.name ===  'JsonWebTokenError') {
-    return response.status(401).json({ error: 'token invalid' })
-  } else {
-    logger.error('Error type: other')
-    logger.error(error.message)
-  }
-
-  next(error)
-}
 
 export default {
   requestLogger,
   unknownEndpoint,
   //tokenExtractor,
-  controlUsuario,
-  errorHandler
+  controlUsuario
 }

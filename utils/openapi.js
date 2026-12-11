@@ -46,8 +46,8 @@ const setConfiguracom = (port) => {
   const swaggerDocs = swaggerJsdoc(opcionsSwagger);
   const uiOptions = {
     swaggerOptions: {
-        docExpansion: 'none', // 'list' | 'full' | 'none'  com none todas as listas aparecem colapsadas
-        tagsSorter: 'alpha', // Ordena as secçons (tags) alfabeticamente
+        docExpansion: 'none',   // 'list' | 'full' | 'none'  com none todas as listas aparecem colapsadas
+        tagsSorter: 'alpha',    // Ordena as secçons (tags) alfabeticamente
         // operationsSorter: 'alpha' // ordena também os endpoints dentro de cada secçom alfabeticamente
         persistAuthorization: true,  // para que ao recarregar a página nom se perda o token
         

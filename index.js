@@ -4,7 +4,8 @@ import express from "express";
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import middleware from './utils/middleware.js';
+import variosMiddleware from './middlewares/variosMiddleware.js';
+import errorHandler from './middlewares/errorHandler.js';
 import usuariosRouter from "./routes/angular/usuarios.js";
 import estadisticasRouter from "./routes/angular/estadisticas.js";
 import graficosRouter from "./routes/angular/graficos.js";
@@ -58,22 +59,23 @@ if (process.env.NODE_ENTORNO === 'local') {
   console.log(`📝 Documentación de OpenAPI / Swagger disponhivel em http://localhost:${port}/api-docs/`);
 }
 
-app.use(middleware.requestLogger);
+app.use(variosMiddleware.requestLogger);
 app.use('/api/Usuarios', usuariosRouter);
-app.use("/api/Estadisticas", middleware.controlUsuario, estadisticasRouter);
-app.use("/api/Graficos", middleware.controlUsuario, graficosRouter);
-app.use("/api/Livros", middleware.controlUsuario, livrosRouter);
-app.use("/api/Autores", middleware.controlUsuario, autoresRouter);
-app.use("/api/Editoriais", middleware.controlUsuario, editoriaisRouter);
-app.use("/api/Generos", middleware.controlUsuario, generosRouter);
-app.use("/api/Bibliotecas", middleware.controlUsuario, bibliotecasRouter);
-app.use("/api/Colecons", middleware.controlUsuario, coleconsRouter);
-app.use("/api/Outros", middleware.controlUsuario, outrosRouter);
-app.use("/api/Relecturas", middleware.controlUsuario, relecturasRouter);
-app.use("/api/EstilosLiterarios", middleware.controlUsuario, estilosLiterariosRouter);
+app.use("/api/Estadisticas", variosMiddleware.controlUsuario, estadisticasRouter);
+app.use("/api/Graficos", variosMiddleware.controlUsuario, graficosRouter);
+app.use("/api/Livros", variosMiddleware.controlUsuario, livrosRouter);
+app.use("/api/Autores", variosMiddleware.controlUsuario, autoresRouter);
+app.use("/api/Editoriais", variosMiddleware.controlUsuario, editoriaisRouter);
+app.use("/api/Generos", variosMiddleware.controlUsuario, generosRouter);
+app.use("/api/Bibliotecas", variosMiddleware.controlUsuario, bibliotecasRouter);
+app.use("/api/Colecons", variosMiddleware.controlUsuario, coleconsRouter);
+app.use("/api/Outros", variosMiddleware.controlUsuario, outrosRouter);
+app.use("/api/Relecturas", variosMiddleware.controlUsuario, relecturasRouter);
+app.use("/api/EstilosLiterarios", variosMiddleware.controlUsuario, estilosLiterariosRouter);
 app.use("/api/paginas", paginasRouter);
 app.use("/api/ConstruconsBD", construconsBD);
-app.use(middleware.unknownEndpoint);    // debe ir despois das rotas válidas
+app.use(variosMiddleware.unknownEndpoint);  // debe ir despois das rotas válidas
+app.use(errorHandler.errorHandler);         // manejador de erros sempre ao final
 
 /* Error handler middleware */
 app.use((err, req, res, next) => {
