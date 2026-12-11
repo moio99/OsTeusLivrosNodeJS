@@ -77,15 +77,6 @@ app.use("/api/ConstruconsBD", construconsBD);
 app.use(variosMiddleware.unknownEndpoint);  // debe ir despois das rotas válidas
 app.use(errorHandler.errorHandler);         // manejador de erros sempre ao final
 
-/* Error handler middleware */
-app.use((err, req, res, next) => {
-  const statusCode = err.statusCode || 500;
-  console.error(err.message, err.stack);
-  res.status(statusCode).json({ message: err.message });
-
-  return;
-});
-
 app.listen(port, () => {
   console.log(`🐣🤖 Podes chamar à API na direiçom http://localhost:${port}`);
 });
