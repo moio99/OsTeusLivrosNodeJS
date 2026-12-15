@@ -1,3 +1,5 @@
+var numeroDetalhesAbertos = 0;        // Para amosar o botom que fecha todos os detalhes abertos
+
 // public/js/estadisticas.js
 function borrarContido(idDiv) {
   document.getElementById(idDiv).innerHTML = '';
@@ -32,13 +34,13 @@ async function getLivros() {
     renderCombo(autores, '#authorComboFilter');
     renderTaboa(data.livros);
     applyFilters();     // Para que ordene o listado cos filtros marcados.
+    amosarOcultarBotomDetalhesGeral();
   } catch (error) {
     console.error('Erro ao obter os livros:', error);
   } finally {
     loadingElement.style.display = 'none';
   }
 }
-
 
 function renderTitulo(nomeFiltro, origemDados) {
   const titulo = document.getElementById('titulo');
@@ -194,6 +196,7 @@ async function getDetalhesDoLivro(idLivro) {
       
       const htmlContent = await response.text();
       if (detalhesDiv) {
+        numeroDetalhesAbertos++;
         detalhesDiv.innerHTML = htmlContent;
       } else {
         console.error('Nom se atopou o div com o id detalhesId' + idLivro); 
@@ -204,6 +207,7 @@ async function getDetalhesDoLivro(idLivro) {
       console.error('Erro ao obter os detalhes:', error);
       alert('Erro ao obter os detalhes do livro');
     }
+    amosarOcultarBotomDetalhesGeral();
   }
 }
 
@@ -212,6 +216,27 @@ function borrarDetalhes(idLivro) {      // Passo o id e nom o objeto porque tamb
   const tituloTD = document.getElementById('titulo' + idLivro);
   detalhesDiv.innerHTML = '';
   tituloTD.classList.remove('titulo-negrita');
+  numeroDetalhesAbertos--;
+  amosarOcultarBotomDetalhesGeral();
+}
+
+// Quando há descriçons abertas amosa o botom de ocultalas todas, quando nom há nengumha o oculta
+function amosarOcultarBotomDetalhesGeral() {
+  const amosar = numeroDetalhesAbertos > 0;
+  document.getElementById('descriconsAbertas').style.visibility = amosar ? 'visible' : 'hidden';
+}
+
+function fecharDetalhes() {
+  // Também poderia fazer que numeroDetalhesAbertos seja umha matriz e ir metendo os ids dos detalhes abertos
+  // para logo recorela e fechar só os realmente abertos.
+
+  const elementos = document.querySelectorAll('[id^="detalhesId"]');    // selector de css que procura qualquer elemento cujo atributo id comece polo texto exacto "detalhesId"
+  // [...elementos]: Converte a lista de nodos (NodeList) que devolve querySelectorAll nunha matriz estándar de JavaScript.
+  const listaIds = [...elementos].map(ele => ele.id.replace('detalhesId', ''));
+  listaIds.forEach(id => {
+    borrarDetalhes(id);
+  });
+  numeroDetalhesAbertos = 0;
 }
 
 // Inicializar

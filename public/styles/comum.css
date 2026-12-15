@@ -46,7 +46,12 @@ h4 {
   will-change: transform;
 }
 
-.infoTopo {
+.info-topo {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-topo__esquerda {
   display: flex;
   gap: 5px;
 }

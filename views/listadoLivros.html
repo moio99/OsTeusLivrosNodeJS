@@ -20,9 +20,12 @@
         <h1>Listado de Livros</h1>
       </div>
       <img id="carregando" src="/images/carregando.gif" alt="Carregando...">
-      <div class="infoTopo">
-        <a id="aEstadisticas" href="/api/paginas/estadisticas/Estadisticas?idUsuario=--AidUsuarioA--">Estadísticas</a>
-        <span id="origemDados"></span>
+      <div class="info-topo">
+        <div class="info-topo__esquerda">
+          <a id="aEstadisticas" href="/api/paginas/estadisticas/Estadisticas?idUsuario=--AidUsuarioA--">Estadísticas</a>
+          <span id="origemDados"></span>
+        </div>
+        <div id="descriconsAbertas" class="botom-fechar" style="visibility: hidden" onclick="fecharDetalhes()">❌Fechar detalhes abertos</div>
       </div>
       <div class="tarjeta filters">
         <div class="filter-group inputs">

@@ -12,6 +12,16 @@ router.get('/', async function(req, res, next) {
 
 // http://localhost:5002/api/paginas/taboa/ListadoLivros?idUsuario=2&tipo=0
 router.get('/ListadoLivros', async function(req, res, next) {
+
+  /*
+  SEQUENCIA:
+  1) Chega petiçom a este endPoint '/ListadoLivros' que retorna listadoLivros.html
+  2) O navegador amosa listadoLivros.html e carrega o seu js taboaListadoLivros.js
+  3) No js nas últimas linhas ejecúta-se getLivros();
+  4) getLivros() cháma a endPoint '/DadosLivros'
+  5) Cos dados obtidos cháma-se à funçom renderTaboa(data)
+  */
+
   try {
     const { idUsuario, tipo, chave } = req.query;
 
