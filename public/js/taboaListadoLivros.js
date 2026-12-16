@@ -1,4 +1,4 @@
-var numeroDetalhesAbertos = 0;        // Para amosar o botom que fecha todos os detalhes abertos
+var detalhesAbertos = 0;        // Para amosar o botom que fecha todos os detalhes abertos
 
 // public/js/estadisticas.js
 function borrarContido(idDiv) {
@@ -30,7 +30,8 @@ async function getLivros() {
     ))];
     
     livros = data.livros;
-    renderCombo(idiomas, '#languageFilter');
+    console.log(data.nomeFiltro, idTipo)
+    renderCombo(idiomas, '#languageFilter', idTipo === '1' ? data.nomeFiltro : undefined);
     renderCombo(autores, '#authorComboFilter');
     renderTaboa(data.livros);
     applyFilters();     // Para que ordene o listado cos filtros marcados.
@@ -67,23 +68,29 @@ function renderTitulo(nomeFiltro, origemDados) {
   }
 }
 
-function renderCombo(data, idCombo) {
-const combo = document.querySelector(idCombo);
-combo.innerHTML = '<option value="">Todos</option>';
+function renderCombo(data, idCombo, valorPorDefecto = undefined) {
+  const combo = document.querySelector(idCombo);
+  combo.innerHTML = '<option value="">Todos</option>';
 
-const elementosFiltrados = data.filter(elemento => 
-  elemento !== null && elemento !== undefined && elemento.toString().trim() !== ''
-);
-const elementosOrdenados = [...elementosFiltrados].sort((a, b) => {
-  const elementoA = a.toLowerCase();
-  const elementoB = b.toLowerCase();
-  return elementoA.localeCompare(elementoB);
-});
+  const elementosFiltrados = data.filter(elemento => 
+    elemento !== null && elemento !== undefined && elemento.toString().trim() !== ''
+  );
+  const elementosOrdenados = [...elementosFiltrados].sort((a, b) => {
+    const elementoA = a.toLowerCase();
+    const elementoB = b.toLowerCase();
+    return elementoA.localeCompare(elementoB);
+  });
 
-elementosOrdenados.forEach(elemento => {
-  const option = new Option(elemento, elemento);
-  combo.appendChild(option);
-});
+  elementosOrdenados.forEach(elemento => {
+    const option = new Option(elemento, elemento);
+    combo.appendChild(option);
+  });
+
+  // Selecciona a opçom por defecto
+  if (valorPorDefecto !== undefined) {
+    console.log('valorPorDefecto', valorPorDefecto)
+    combo.value = valorPorDefecto;
+  }
 }
 
 function renderTaboa(data) {
@@ -168,6 +175,10 @@ function applyFilters() {
     }
   );
 
+  // Oculta o botom de fechar todos os detalhes abertos
+  detalhesAbertos = 0;
+  amosarOcultarBotomDetalhesGeral();
+
   // Actualizar taboa
   renderTaboa(filtered);
 }
@@ -186,7 +197,6 @@ async function getDetalhesDoLivro(idLivro) {
   else {
     try {
       document.getElementById('carregando').style.display = 'block';
-      tituloTD.classList.add('titulo-negrita');
 
       const response = await fetch(`/api/Paginas/taboa/DetalhesDoLivro?idLivro=${idLivro}`)
         .finally(() => {
@@ -196,7 +206,8 @@ async function getDetalhesDoLivro(idLivro) {
       
       const htmlContent = await response.text();
       if (detalhesDiv) {
-        numeroDetalhesAbertos++;
+        detalhesAbertos++;
+        tituloTD.classList.add('titulo-italic');
         detalhesDiv.innerHTML = htmlContent;
       } else {
         console.error('Nom se atopou o div com o id detalhesId' + idLivro); 
@@ -214,15 +225,15 @@ async function getDetalhesDoLivro(idLivro) {
 function borrarDetalhes(idLivro) {      // Passo o id e nom o objeto porque também se chama dende o código devolto pola api
   const detalhesDiv = document.getElementById('detalhesId' + idLivro);
   const tituloTD = document.getElementById('titulo' + idLivro);
+  tituloTD.classList.remove('titulo-italic');
   detalhesDiv.innerHTML = '';
-  tituloTD.classList.remove('titulo-negrita');
-  numeroDetalhesAbertos--;
+  detalhesAbertos--;
   amosarOcultarBotomDetalhesGeral();
 }
 
 // Quando há descriçons abertas amosa o botom de ocultalas todas, quando nom há nengumha o oculta
 function amosarOcultarBotomDetalhesGeral() {
-  const amosar = numeroDetalhesAbertos > 0;
+  const amosar = detalhesAbertos > 0;
   document.getElementById('descriconsAbertas').style.visibility = amosar ? 'visible' : 'hidden';
 }
 
@@ -236,7 +247,7 @@ function fecharDetalhes() {
   listaIds.forEach(id => {
     borrarDetalhes(id);
   });
-  numeroDetalhesAbertos = 0;
+  detalhesAbertos = 0;
 }
 
 // Inicializar

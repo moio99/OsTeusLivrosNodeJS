@@ -1,12 +1,16 @@
 // public/js/estadisticas.js
-function borrarContido(idDiv) {
+function borrarContido(tipo, idDiv) {
+  console.log(tipo)
+  const tituloTD = document.getElementById('titulo' + tipo);
+  tituloTD.classList.remove('titulo-italic');
   document.getElementById(idDiv).innerHTML = '';
 }
 
 async function getEstadisticas(tipo, idDiv) {
   const divCarregarDados = document.getElementById(idDiv);
+  const tituloTD = document.getElementById('titulo' + tipo);
   if (divCarregarDados.innerHTML !== '') {
-    borrarContido(idDiv);
+    borrarContido(tipo, idDiv);
   }
   else {
     try {
@@ -18,6 +22,7 @@ async function getEstadisticas(tipo, idDiv) {
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       
       if (divCarregarDados) {
+        tituloTD.classList.add('titulo-italic');
         divCarregarDados.innerHTML = await response.text();
       } else {
         console.error('Nom se atopou o div com o id detalhesId' + idLivro); 
