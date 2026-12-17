@@ -300,8 +300,8 @@ async function getLivrosPorEditorial(idUsuario, id){
 async function getLivrosPorBiblioteca(idUsuario, id){
   console.log('💬 Petiçom de getLivrosPorBiblioteca para a idBiblioteca: ' + id);
   let query = `SELECT l.idLivro as id, l.Titulo as "titulo", l.TituloOriginal as "tituloOriginal"
-      , l.DataFimLeitura as "dataFimLeitura"
-      , ar.idAutor, ar.Nome as "nomeAutor"      
+      , l.DataFimLeitura as "dataFimLeitura", l.Lido as "lido"
+      , ar.idAutor, ar.Nome as "nomeAutor"
       , (SELECT COUNT(ll.idSerie)${convertPosgreSQL} FROM Livro ll WHERE ll.idSerie = l.idLivro) as "quantidadeSerie"
       FROM Livro l
       INNER JOIN Biblioteca b ON l.fkBiblioteca = b.idBiblioteca
